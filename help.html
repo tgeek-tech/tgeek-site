@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用帮助 — 童极客科技 TGEEK</title>
+<meta name="description" content="童极客图形化编程软件使用帮助：开发板选择、程序下载、常见问题解决。">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand">
+        <img src="logo.svg" alt="TGEEK">
+        <span>童极客科技</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="download.html">软件下载</a>
+        <a href="help.html" class="active">使用帮助</a>
+        <a href="about.html">关于我们</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section style="padding-top:56px">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:40px">
+      <h2>使用帮助</h2>
+      <p>从第一次接入硬件到解决常见问题</p>
+    </div>
+
+    <h3 style="font-size:22px;margin-bottom:20px">快速上手</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>选择开发板</h4>
+          <p>打开软件后，在开发板列表中依次选择 <strong>ESP32 系列 → Esp32-iot board</strong>。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>连接主控板</h4>
+          <p>用 <strong>Type-C 数据线</strong>把主控板连到电脑。注意必须是能传输数据的线，纯充电线不行。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>选择串口</h4>
+          <p>连接成功后，在串口列表里选择新出现的端口（通常是 COM3、COM4 之类）。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>搭建积木并下载</h4>
+          <p>从左侧积木栏拖拽积木搭出程序，点击「下载」按钮。第一次编译需要 1–2 分钟，之后会快很多。</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:22px;margin:56px 0 20px">引脚说明</h3>
+    <div class="card">
+      <p style="color:#666;font-size:15px;margin-bottom:16px">
+        童极客主控板（ESP32）常用引脚，接线前请对照主板丝印：
+      </p>
+      <ul style="padding-left:20px;color:#666;font-size:15px;line-height:2.2;margin:0">
+        <li><strong>电机 M1</strong>：IO14 / IO15</li>
+        <li><strong>电机 M2</strong>：IO16 / IO17</li>
+        <li><strong>舵机</strong>：IO25 / IO0</li>
+        <li><strong>I2C</strong>：SDA = IO21，SCL = IO22</li>
+        <li><strong style="color:#d9534f">仅输入引脚</strong>：IO34 / 35 / 36 / 39 —— <strong>不能做输出，也不能设置上拉下拉</strong></li>
+        <li><strong>ADC</strong>：12 位，读数范围 0 ~ 4095</li>
+      </ul>
+    </div>
+
+    <h3 id="faq" style="font-size:22px;margin:56px 0 20px">常见问题</h3>
+
+    <details class="faq-item">
+      <summary>双击 TGEEK.exe 没反应，或者界面一片空白</summary>
+      <div class="faq-body">
+        <p>1. 先关掉软件重新打开一次；仍不行就重启电脑。</p>
+        <p>2. 确认解压时没有遗漏文件——应能在文件夹里看到 <code>resources</code> 文件夹和多个 <code>.dll</code> 文件。</p>
+        <p>3. 如果杀毒软件拦截了部分文件，把它加入信任列表后重新解压。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>找不到串口 / 电脑识别不到主控板</summary>
+      <div class="faq-body">
+        <p>1. 换一根 USB 线试试，很多线只能充电不能传数据。</p>
+        <p>2. 换一个 USB 接口（优先用主板后置接口，别用前面板或 USB hub）。</p>
+        <p>3. 安装 CH340 串口驱动。驱动通常在设备管理器里能看到未识别的设备。</p>
+        <p>4. 确认主控板上的电源指示灯亮了。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>点击下载后编译报错</summary>
+      <div class="faq-body">
+        <p>1. 确认开发板选对了：<strong>ESP32 系列 → Esp32-iot board</strong>。</p>
+        <p>2. 检查程序里有没有对 <strong>IO34 / 35 / 36 / 39</strong> 做输出操作——这四个引脚只能输入。</p>
+        <p>3. 检查串口是否被其他程序占用（比如另一个编程软件窗口）。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>电机不转 / 只朝一个方向转</summary>
+      <div class="faq-body">
+        <p>1. 电机需要外部供电（DC 6–12V 或电池），只用 USB 供电带不动。</p>
+        <p>2. 检查主控板上的 <strong>Motor / IO 拨码开关</strong>是否拨到电机一端。</p>
+        <p>3. 如果只有一个方向转，检查程序里电机积木是否用的是「双 PWM」那一套积木。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>杀毒软件报毒 / 提示风险</summary>
+      <div class="faq-body">
+        <p>这是 Electron 应用的常见误报，属于正常现象。选择「允许运行」或「添加信任」即可。</p>
+        <p>如果持续报警，把整个 TGEEK 文件夹加入杀毒软件的白名单。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>软件需要联网吗？</summary>
+      <div class="faq-body">
+        <p>编程和下载<strong>完全离线可用</strong>，不需要联网。</p>
+        <p>只有用到 MQTT 物联网或云端功能时才需要网络（这部分在第 3、4 期课程才涉及）。</p>
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>怎么卸载？</summary>
+      <div class="faq-body">
+        <p>直接删除整个 TGEEK 文件夹即可。软件不写入注册表，不会留下残留。</p>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:48px;background:#f0f7ff;border-color:#c8e0f5">
+      <h3 style="font-size:17px;margin-bottom:10px">还是没解决？</h3>
+      <p style="color:#666;font-size:15px;margin:0">
+        请把问题现象、截图和操作步骤发给我们的技术支持，我们会尽快回复。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="logo.svg" alt="TGEEK">
+          <span>童极客科技</span>
+        </div>
+        <p style="max-width:320px">
+          专注中小学人工智能、创客与物联网教育，提供软硬件一体的科创教育解决方案。
+        </p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="download.html">软件下载</a></li>
+          <li><a href="help.html">使用帮助</a></li>
+          <li><a href="help.html#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="about.html">机构介绍</a></li>
+          <li><a href="about.html#contact">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 童极客科技 TGEEK. All rights reserved.</span>
+      <span>本软件基于 BlockCode Playgrounds（GPL-3.0）构建</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
